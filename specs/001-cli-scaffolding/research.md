@@ -62,7 +62,7 @@ auto-discovery of project `.claude/skills/` (undocumented — do not rely).
 ## R3. CLI stack & packaging (spec-kit parity)
 
 **Decision**: Python ≥3.11; runtime deps `typer` + `rich` only; build backend
-`hatchling`; console script `study-kit = "studykit.cli:main"`; src layout
+`hatchling`; console script `studykit-cli = "studykit.cli:main"`; src layout
 `src/studykit/`; assets bundled inside the package (`src/studykit/assets/…`, read via
 `importlib.resources`); tests `pytest`; lint `ruff` (spec-kit flags `shell=True` via
 S602/604/605 — adopt same). Install: `uv tool install study-kit` / `--from git+…`.

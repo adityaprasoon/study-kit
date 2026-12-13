@@ -4,7 +4,7 @@
 
 ## Summary
 
-Build `study-kit`, a Python/uv-installable CLI that scaffolds study workspaces (subjects
+Build `studykit-cli`, a Python/uv-installable CLI that scaffolds study workspaces (subjects
 → modules → lectures, plus mandatory material/attachment folders), ports the owner's
 "Teach Me" agent + companion tooling files + study instructions into GitHub Copilot,
 Claude Code, and Claude Cowork layouts, and probes/records per-platform tooling for the
@@ -111,7 +111,7 @@ tests/
 ├── integration/           # end-to-end golden workspace trees per harness; idempotency; upgrade
 └── unit/                  # plan/applier/state/templates/probe unit tests
 
-pyproject.toml             # hatchling; console script study-kit = studykit.cli:main
+pyproject.toml             # hatchling; console script studykit-cli = studykit.cli:main
 README.md
 ```
 

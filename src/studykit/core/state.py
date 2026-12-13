@@ -110,8 +110,8 @@ def load_state(root: Path) -> Workspace | None:
     if version != SCHEMA_VERSION:
         raise StateError(
             f"Unsupported state version {version!r} in {path} "
-            f"(this study-kit understands version {SCHEMA_VERSION}). "
-            "Upgrade study-kit or migrate the workspace."
+            f"(this studykit-cli understands version {SCHEMA_VERSION}). "
+            "Upgrade studykit-cli or migrate the workspace."
         )
     try:
         subjects = {

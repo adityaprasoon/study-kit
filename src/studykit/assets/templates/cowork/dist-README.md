@@ -7,4 +7,4 @@ Cowork loads skills from your claude.ai account, not from this folder.
 3. In a Cowork session with this workspace folder selected, the skill is
    available; the folder's CLAUDE.md provides workspace instructions.
 
-Re-upload the zip after `study-kit upgrade` refreshes it.
+Re-upload the zip after `studykit-cli upgrade` refreshes it.

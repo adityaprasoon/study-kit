@@ -18,7 +18,7 @@ Workspace layout: each subject folder directly under the workspace root contains
 `Module N - <Title>/` folders with `Lecture K/` subfolders holding slides and
 optional transcripts. Notes files (`Module N - <Title>.md`,
 `.questionnaire.md`) live at subject level and are created/updated only by you,
-never by the study-kit CLI.
+never by the studykit-cli CLI.
 
 Check `.studykit/tools.json` for probed platform tooling before extracting
 sources; follow the skill's platform-tooling reference for fallbacks.

@@ -3,7 +3,7 @@ name: teach-me
 description: "Teach slide-based course material topic by topic using slide deck(s) as primary content, with optional transcripts and optional books/reference materials for augmentation. Uses interactive, multi-turn teaching that makes the learner think, plus quizzes and running-note updates."
 ---
 
-<!-- study-kit port: this skill folder is the base for all relative paths.
+<!-- studykit-cli port: this skill folder is the base for all relative paths.
      references/, scripts/, and suggestions/ sit alongside this SKILL.md,
      wherever the host harness discovers the skill
      (.github/skills/teach-me/ or .claude/skills/teach-me/). -->

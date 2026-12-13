@@ -13,7 +13,7 @@ tasks.md; contracts in [contracts/cli.md](./contracts/cli.md); state shapes in
 
 ```bash
 uv sync                 # installs deps + dev group (pytest)
-uv run study-kit --help # CLI responds
+uv run studykit-cli --help # CLI responds
 uv run pytest           # full suite
 ```
 
@@ -21,14 +21,14 @@ Single-command install check (Constitution: Additional Constraints):
 
 ```bash
 uv tool install --from . study-kit --force
-study-kit --help
+studykit-cli --help
 ```
 
 ## Scenario 1 — Init MVP (User Story 1, SC-001/002)
 
 ```bash
 mkdir /tmp/sk-demo && cd /tmp/sk-demo
-study-kit init --harness copilot --non-interactive
+studykit-cli init --harness copilot --non-interactive
 ```
 
 Expect: exit 0; `.studykit/state.json` + `tools.json`; Copilot agent/instruction files
@@ -39,9 +39,9 @@ fresh dirs. Verify per-harness discovery manually per research.md checklist (SC-
 ## Scenario 2 — Subjects & modules (User Story 2, FR-004/019)
 
 ```bash
-study-kit add subject AAS --non-interactive
-study-kit add module 1 --title "Introduction" --lectures 1,2,5 --non-interactive
-study-kit add chapter 2 --lectures 3 --non-interactive   # alias works
+studykit-cli add subject AAS --non-interactive
+studykit-cli add module 1 --title "Introduction" --lectures 1,2,5 --non-interactive
+studykit-cli add chapter 2 --lectures 3 --non-interactive   # alias works
 ```
 
 Expect tree:
@@ -61,8 +61,8 @@ created (SC-009). Re-run all three commands → byte-identical tree, skip report
 
 ```bash
 echo "mine" > AAS/attachments/keep.txt          # user file
-study-kit init --harness copilot --non-interactive --dry-run   # plan only
-study-kit init --harness copilot --non-interactive             # add-only re-run
+studykit-cli init --harness copilot --non-interactive --dry-run   # plan only
+studykit-cli init --harness copilot --non-interactive             # add-only re-run
 ```
 
 Expect: dry-run writes nothing and plan == real run changes; user file untouched;
@@ -73,9 +73,9 @@ files; `upgrade --force` replaces with warning.
 ## Scenario 4 — Non-interactive contract (User Story 3, SC-004)
 
 ```bash
-study-kit init --non-interactive < /dev/null    # defaults, no hang
-study-kit add module 3 --non-interactive        # >1 subject → exit 2 fast
-study-kit init --harness bogus --non-interactive # exit 2, lists ids, nothing created
+studykit-cli init --non-interactive < /dev/null    # defaults, no hang
+studykit-cli add module 3 --non-interactive        # >1 subject → exit 2 fast
+studykit-cli init --harness bogus --non-interactive # exit 2, lists ids, nothing created
 ```
 
 Expect: no prompt ever blocks; exit codes per contract; errors on stderr only.
@@ -83,9 +83,9 @@ Expect: no prompt ever blocks; exit codes per contract; errors on stderr only.
 ## Scenario 5 — Tooling check (User Story 4, SC-008)
 
 ```bash
-study-kit check-tools            # human report
-study-kit check-tools --json     # machine report
-study-kit check-tools --prefer pdf-text=pdftotext
+studykit-cli check-tools            # human report
+studykit-cli check-tools --json     # machine report
+studykit-cli check-tools --prefer pdf-text=pdftotext
 ```
 
 Expect on this macOS machine: `rg`/`pdftotext`/`pdfinfo`/`pdftoppm`/`soffice`/python
@@ -97,7 +97,7 @@ during implementation).
 ## Scenario 6 — Multi-harness add (User Story 5)
 
 ```bash
-study-kit add harness claude-code --non-interactive
+studykit-cli add harness claude-code --non-interactive
 ```
 
 Expect: Claude files created; Copilot files byte-identical (hash-compare); state lists

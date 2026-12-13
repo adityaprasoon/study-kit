@@ -1,4 +1,4 @@
-# CLI Contract: study-kit v1
+# CLI Contract: studykit-cli v1
 
 Global rules (all commands): exit 0 success / non-zero failure; progress → stdout,
 errors → stderr; `--dry-run` prints the exact file plan and writes nothing;
@@ -6,10 +6,10 @@ errors → stderr; `--dry-run` prints the exact file plan and writes nothing;
 error); `--root <path>` (default: cwd) on workspace commands. No command performs
 network access, installs software, or creates notes/questionnaire files.
 
-## study-kit init
+## studykit-cli init
 
 ```text
-study-kit init [--root PATH] [--harness copilot|claude-code|cowork]
+studykit-cli init [--root PATH] [--harness copilot|claude-code|cowork]
                [--non-interactive] [--dry-run] [--force]
 ```
 
@@ -23,10 +23,10 @@ study-kit init [--root PATH] [--harness copilot|claude-code|cowork]
 - Output ends with summary: created files, skipped items, tool availability report,
   next-step hints (`add subject`).
 
-## study-kit add subject NAME
+## studykit-cli add subject NAME
 
 ```text
-study-kit add subject NAME [--root PATH] [--dry-run] [--non-interactive]
+studykit-cli add subject NAME [--root PATH] [--dry-run] [--non-interactive]
 ```
 
 - Creates `<root>/NAME/` + `Subject Material/Reference Question Papers/` +
@@ -36,10 +36,10 @@ study-kit add subject NAME [--root PATH] [--dry-run] [--non-interactive]
 - Prints material guidance: handout/syllabus; `T1-<name>`, `T2-…` textbooks;
   `R1-<name>`, `R2-…` reference books (PDF/DOC, optional); instructor material.
 
-## study-kit add module (alias: add chapter)
+## studykit-cli add module (alias: add chapter)
 
 ```text
-study-kit add module NUMBER [--title TITLE] [--lectures 1,2,5 | --lecture K ...]
+studykit-cli add module NUMBER [--title TITLE] [--lectures 1,2,5 | --lecture K ...]
                      [--subject NAME] [--root PATH] [--dry-run] [--non-interactive]
 ```
 
@@ -50,20 +50,20 @@ study-kit add module NUMBER [--title TITLE] [--lectures 1,2,5 | --lecture K ...]
 - Prints guidance: each lecture folder expects slides/deck + optional (recommended)
   transcript.
 
-## study-kit add harness ID
+## studykit-cli add harness ID
 
 ```text
-study-kit add harness copilot|claude-code|cowork [--root PATH] [--dry-run] ...
+studykit-cli add harness copilot|claude-code|cowork [--root PATH] [--dry-run] ...
 ```
 
 - Adds another harness's files; existing harness files byte-identical afterwards.
 - Already installed → idempotent skip report. Requires initialized workspace (exit 2
   otherwise).
 
-## study-kit upgrade
+## studykit-cli upgrade
 
 ```text
-study-kit upgrade [--root PATH] [--dry-run] [--force] [--non-interactive]
+studykit-cli upgrade [--root PATH] [--dry-run] [--force] [--non-interactive]
 ```
 
 - Refreshes CLI-generated files to bundled template version, per FileRecord hash rule
@@ -72,10 +72,10 @@ study-kit upgrade [--root PATH] [--dry-run] [--force] [--non-interactive]
 - Updates `template_version`, `generated_files`, state schema migrations if any.
 - Summary: refreshed / skipped-user-edited / regenerated / unchanged counts.
 
-## study-kit check-tools
+## studykit-cli check-tools
 
 ```text
-study-kit check-tools [--root PATH] [--json] [--prefer CAPABILITY=TOOL ...]
+studykit-cli check-tools [--root PATH] [--json] [--prefer CAPABILITY=TOOL ...]
 ```
 
 - Probes manifest capabilities for current OS; writes `.studykit/tools.json`;

@@ -1,4 +1,4 @@
-"""study-kit CLI. Command contracts: specs/001-cli-scaffolding/contracts/cli.md.
+"""studykit-cli CLI. Command contracts: specs/001-cli-scaffolding/contracts/cli.md.
 
 Exit codes: 0 success, 1 operational failure, 2 usage/validation error.
 Progress -> stdout, errors -> stderr. Non-interactive mode never prompts.
@@ -67,7 +67,7 @@ def make_ctx(root: Path | None, dry_run: bool, non_interactive: bool, force: boo
 
 def version_callback(value: bool) -> None:
     if value:
-        emit(f"study-kit {__version__}")
+        emit(f"studykit-cli {__version__}")
         raise typer.Exit(0)
 
 
@@ -122,7 +122,7 @@ def init(
             and is_interactive(ctx)
             and not ctx.force
             and not typer.confirm(
-                f"{ctx.root} is not empty. Add study-kit scaffolding (existing files preserved)?"
+                f"{ctx.root} is not empty. Add studykit-cli scaffolding (existing files preserved)?"
             )
         ):
             fail("Aborted; nothing was created.", code=2)
@@ -149,8 +149,8 @@ def init(
 
     emit()
     emit("Next steps:")
-    emit("  study-kit add subject <NAME>     # e.g. AAS")
-    emit("  study-kit add module 1 --title \"Introduction\" --lectures 1,2")
+    emit("  studykit-cli add subject <NAME>     # e.g. AAS")
+    emit("  studykit-cli add module 1 --title \"Introduction\" --lectures 1,2")
     if harness == "cowork":
         emit("  Upload .studykit/dist/teach-me-skill.zip at claude.ai/customize for Cowork.")
 

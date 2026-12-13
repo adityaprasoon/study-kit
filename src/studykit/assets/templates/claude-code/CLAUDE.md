@@ -1,6 +1,6 @@
 # CLAUDE.md — Study Workspace
 
-This workspace was scaffolded by study-kit for AI-assisted studying.
+This workspace was scaffolded by studykit-cli for AI-assisted studying.
 
 ## Layout
 

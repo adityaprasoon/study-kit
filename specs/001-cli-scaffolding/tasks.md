@@ -22,7 +22,7 @@ Single project: `src/studykit/`, `tests/` at repository root (plan.md structure)
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-- [X] T001 Create pyproject.toml (hatchling backend; requires-python >=3.11; deps typer+rich; dev group pytest+ruff; console script `study-kit = "studykit.cli:main"`; wheel packages src/studykit with assets; ruff lint incl. S602/S604/S605 per research.md R3) and run `uv sync`
+- [X] T001 Create pyproject.toml (hatchling backend; requires-python >=3.11; deps typer+rich; dev group pytest+ruff; console script `studykit-cli = "studykit.cli:main"`; wheel packages src/studykit with assets; ruff lint incl. S602/S604/S605 per research.md R3) and run `uv sync`
 - [X] T002 [P] Create package skeleton: src/studykit/__init__.py (version), src/studykit/__main__.py, src/studykit/cli.py (typer app stub), empty core/, integrations/, tooling/, assets/ subpackages per plan.md tree
 - [X] T003 [P] Create tests scaffolding: tests/conftest.py with tmp-workspace fixture (isolated root, fake HOME/PATH helpers), tests/{contract,integration,unit}/ directories
 
@@ -48,7 +48,7 @@ Single project: `src/studykit/`, `tests/` at repository root (plan.md structure)
 
 ## Phase 3: User Story 1 — Initialize workspace for chosen harness (Priority: P1) 🎯 MVP
 
-**Goal**: `study-kit init --harness <id>` scaffolds workspace + harness agent files + tooling report.
+**Goal**: `studykit-cli init --harness <id>` scaffolds workspace + harness agent files + tooling report.
 
 **Independent Test**: quickstart.md Scenario 1 — init in empty dir per harness; verify skeleton, teach-me files, tool report, no notes files.
 

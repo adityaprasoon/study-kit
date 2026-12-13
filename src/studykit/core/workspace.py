@@ -19,7 +19,7 @@ def require_workspace(root: Path) -> Workspace:
     ws = load_state(root)
     if ws is None:
         raise WorkspaceError(
-            f"No study-kit workspace at {root}. Run `study-kit init` first."
+            f"No studykit-cli workspace at {root}. Run `studykit-cli init` first."
         )
     return ws
 
@@ -81,12 +81,12 @@ def subject_plan(ws: Workspace, name: str) -> list[PlanItem]:
 def resolve_subject(ws: Workspace, subject: str | None) -> str:
     if subject is not None:
         if subject not in ws.subjects:
-            raise WorkspaceError(f"Unknown subject {subject!r}. Add it first: study-kit add subject {subject}")
+            raise WorkspaceError(f"Unknown subject {subject!r}. Add it first: studykit-cli add subject {subject}")
         return subject
     if len(ws.subjects) == 1:
         return next(iter(ws.subjects))
     if not ws.subjects:
-        raise WorkspaceError("No subjects yet. Add one first: study-kit add subject <NAME>")
+        raise WorkspaceError("No subjects yet. Add one first: studykit-cli add subject <NAME>")
     raise WorkspaceError(
         "Multiple subjects exist; specify --subject NAME (" + ", ".join(sorted(ws.subjects)) + ")."
     )

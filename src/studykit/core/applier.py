@@ -30,7 +30,7 @@ class ApplySummary:
             ("created", self.created),
             ("refreshed", self.refreshed),
             ("skipped (identical)", self.skipped),
-            ("stale (use `study-kit upgrade`)", self.stale),
+            ("stale (use `studykit-cli upgrade`)", self.stale),
             ("conflicts (user files; use --force to replace)", self.conflicts),
             ("user-edited (preserved; use upgrade --force to replace)", self.user_edited),
             ("force-replaced", self.forced),

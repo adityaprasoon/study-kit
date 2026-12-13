@@ -11,7 +11,7 @@ dependencies = [
 ]
 
 [project.scripts]
-study-kit = "studykit.cli:main"
+studykit-cli = "studykit.cli:main"
 
 [dependency-groups]
 dev = [
