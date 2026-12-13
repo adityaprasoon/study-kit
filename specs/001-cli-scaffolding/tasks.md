@@ -85,14 +85,14 @@ Single project: `src/studykit/`, `tests/` at repository root (plan.md structure)
 
 ### Tests for User Story 2 (write FIRST, ensure FAIL)
 
-- [ ] T028 [P] [US2] Contract tests in tests/contract/test_add_subject_module.py: name validation → exit 2 nothing created; alias chapter; --subject defaulting with 1 subject / required with >1; duplicate lecture numbers skip; uninitialized workspace → exit 2 (contracts/cli.md add subject/module)
-- [ ] T029 [P] [US2] Golden-tree integration tests in tests/integration/test_subjects_modules.py: Subject Material/Reference Question Papers/, attachments/, Module N - <Title>/ vs Module N/, Lecture K/ arbitrary numbering; idempotent re-run ×10 (SC-003); zero notes files (SC-009)
+- [X] T028 [P] [US2] Contract tests in tests/contract/test_add_subject_module.py: name validation → exit 2 nothing created; alias chapter; --subject defaulting with 1 subject / required with >1; duplicate lecture numbers skip; uninitialized workspace → exit 2 (contracts/cli.md add subject/module)
+- [X] T029 [P] [US2] Golden-tree integration tests in tests/integration/test_subjects_modules.py: Subject Material/Reference Question Papers/, attachments/, Module N - <Title>/ vs Module N/, Lecture K/ arbitrary numbering; idempotent re-run ×10 (SC-003); zero notes files (SC-009)
 
 ### Implementation for User Story 2
 
-- [ ] T030 [US2] Implement subject/module operations in src/studykit/core/workspace.py: register Subject (Subject.name verbatim + path-safety validation, Subject.structure enum `module` only in v1 per data-model.md), Module (Module.number int ≥1 unique, Module.title optional per data-model.md), lectures (Module.lectures arbitrary unique ints per data-model.md); add-only repair of missing mandatory folders
-- [ ] T031 [US2] Implement `add subject` and `add module`/`add chapter` commands in src/studykit/cli.py: flags per contracts/cli.md, guidance text (T#/R# book naming, syllabus, slides+transcript per FR-019), state updates via T030 (depends on T030)
-- [ ] T032 [US2] Run US2 tests to green; verify Scenario 2 manually (depends on T028–T031)
+- [X] T030 [US2] Implement subject/module operations in src/studykit/core/workspace.py: register Subject (Subject.name verbatim + path-safety validation, Subject.structure enum `module` only in v1 per data-model.md), Module (Module.number int ≥1 unique, Module.title optional per data-model.md), lectures (Module.lectures arbitrary unique ints per data-model.md); add-only repair of missing mandatory folders
+- [X] T031 [US2] Implement `add subject` and `add module`/`add chapter` commands in src/studykit/cli.py: flags per contracts/cli.md, guidance text (T#/R# book naming, syllabus, slides+transcript per FR-019), state updates via T030 (depends on T030)
+- [X] T032 [US2] Run US2 tests to green; verify Scenario 2 manually (depends on T028–T031)
 
 **Checkpoint**: Study content organization works independently of harness features.
 

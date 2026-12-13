@@ -16,8 +16,26 @@ from studykit import __version__
 from studykit.core.state import HARNESS_IDS, StateError, load_state, save_state
 from studykit.core.workspace import WorkspaceError
 
-app = typer.Typer(add_completion=False, no_args_is_help=True, pretty_exceptions_enable=False)
-add_app = typer.Typer(add_completion=False, no_args_is_help=True, help="Add subjects, modules, or harnesses.")
+
+class StudyKitTyper(typer.Typer):
+    """Typer app that maps our exceptions to contract exit codes even when
+    commands are invoked directly (app() standalone catches SystemExit only)."""
+
+    def __call__(self, *args, **kwargs):
+        try:
+            return super().__call__(*args, **kwargs)
+        except typer.Exit as exc:
+            sys.exit(exc.exit_code)
+        except StateError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            sys.exit(1)
+        except WorkspaceError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            sys.exit(2)
+
+
+app = StudyKitTyper(add_completion=False, no_args_is_help=True, pretty_exceptions_enable=False)
+add_app = StudyKitTyper(add_completion=False, no_args_is_help=True, help="Add subjects, modules, or harnesses.")
 app.add_typer(add_app, name="add")
 
 
@@ -137,17 +155,108 @@ def init(
         emit("  Upload .studykit/dist/teach-me-skill.zip at claude.ai/customize for Cowork.")
 
 
-def handle_state_error(exc: StateError) -> None:
-    fail(str(exc), code=1)
+SUBJECT_GUIDANCE = """Subject material — place these under {name}/Subject Material/ (you add them manually):
+  - Course handout / syllabus / outline
+  - Textbooks: T1-<book name>, T2-<book name>, ... (PDF/DOC/etc., optional)
+  - Reference books: R1-<book name>, R2-<book name>, ... (optional)
+  - Other instructor material: lecture notes, companion docs, ...
+  - Previous/reference question papers go in Subject Material/Reference Question Papers/."""
+
+LECTURE_GUIDANCE = """Each Lecture folder expects:
+  - The slides/deck used for that lecture (required for teaching)
+  - The lecture transcript (optional but highly recommended)
+Notes files are created only by the Teach Me agent when you invoke it."""
+
+
+def _run_add(ctx, ws, items) -> None:
+    from studykit.core.applier import apply_plan
+    from studykit.core.plan import classify
+
+    classified = classify(ctx.root, items, ws)
+    summary = apply_plan(ctx.root, classified, ws, dry_run=ctx.dry_run, force=ctx.force)
+    for line in summary.lines():
+        emit(line)
+    if not ctx.dry_run:
+        save_state(ctx.root, ws)
+
+
+@add_app.command("subject")
+def add_subject(
+    name: str = typer.Argument(..., help="Subject folder name, verbatim (e.g. AAS)."),
+    root: Path = ROOT_OPT,
+    dry_run: bool = DRY_OPT,
+    non_interactive: bool = NI_OPT,
+    force: bool = FORCE_OPT,
+) -> None:
+    """Add a subject with mandatory material/attachment folders."""
+    from studykit.core.workspace import require_workspace, subject_plan
+
+    ctx = make_ctx(root, dry_run, non_interactive, force)
+    ws = require_workspace(ctx.root)
+    target = ctx.root / name
+    if target.exists() and not target.is_dir():
+        fail(f"{name!r} exists as a file; choose another subject name.")
+    items = subject_plan(ws, name)
+    _run_add(ctx, ws, items)
+    emit(SUBJECT_GUIDANCE.format(name=name))
+
+
+def _add_module_impl(number, title, lectures, subject, root, dry_run, non_interactive, force) -> None:
+    from studykit.core.workspace import (
+        module_plan,
+        parse_lectures,
+        require_workspace,
+        resolve_subject,
+        validate_number,
+    )
+
+    ctx = make_ctx(root, dry_run, non_interactive, force)
+    ws = require_workspace(ctx.root)
+    n = validate_number(number, "Module number")
+    lecture_numbers = parse_lectures(lectures) if lectures else []
+    subject_name = resolve_subject(ws, subject)
+    if title:
+        from studykit.core.workspace import validate_name
+
+        validate_name(title)
+    items = module_plan(ws, subject_name, n, title, lecture_numbers)
+    _run_add(ctx, ws, items)
+    if lecture_numbers:
+        emit(LECTURE_GUIDANCE)
+
+
+@add_app.command("module")
+def add_module(
+    number: str = typer.Argument(..., help="Module number (>= 1)."),
+    title: str = typer.Option(None, "--title", help="Optional module title."),
+    lectures: str = typer.Option(None, "--lectures", help="Comma-separated lecture numbers, e.g. 1,2,5."),
+    subject: str = typer.Option(None, "--subject", help="Subject name (defaulted if only one subject)."),
+    root: Path = ROOT_OPT,
+    dry_run: bool = DRY_OPT,
+    non_interactive: bool = NI_OPT,
+    force: bool = FORCE_OPT,
+) -> None:
+    """Add a module folder with per-lecture subfolders."""
+    _add_module_impl(number, title, lectures, subject, root, dry_run, non_interactive, force)
+
+
+@add_app.command("chapter", hidden=False)
+def add_chapter(
+    number: str = typer.Argument(..., help="Module (chapter) number (>= 1)."),
+    title: str = typer.Option(None, "--title", help="Optional module title."),
+    lectures: str = typer.Option(None, "--lectures", help="Comma-separated lecture numbers, e.g. 1,2,5."),
+    subject: str = typer.Option(None, "--subject", help="Subject name (defaulted if only one subject)."),
+    root: Path = ROOT_OPT,
+    dry_run: bool = DRY_OPT,
+    non_interactive: bool = NI_OPT,
+    force: bool = FORCE_OPT,
+) -> None:
+    """Alias for `add module`."""
+    _add_module_impl(number, title, lectures, subject, root, dry_run, non_interactive, force)
 
 
 def main() -> None:
-    try:
-        app()
-    except StateError as exc:
-        handle_state_error(exc)
-    except WorkspaceError as exc:
-        fail(str(exc), code=2)
+    app()
 
 
 if __name__ == "__main__":
