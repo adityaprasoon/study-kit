@@ -21,7 +21,7 @@ def test_check_tools_json_shape(run_cli, workspace):
     assert data["platform"] in ("macos", "linux", "windows")
     assert set(data["capabilities"]) == CAPS
     assert data["probed_at"]
-    saved = json.loads((workspace / ".studykit/tools.json").read_text())
+    saved = json.loads((workspace / ".studykit/tools.json").read_text(encoding="utf-8"))
     assert set(saved["capabilities"]) == CAPS
 
 
@@ -47,7 +47,7 @@ def test_prefer_persisted_and_honored(run_cli, workspace):
     data = json.loads(r.stdout)
     assert data["preferences"]["text-search"] == fallback
     assert data["capabilities"]["text-search"]["resolved_tool"] == fallback
-    saved = json.loads((workspace / ".studykit/tools.json").read_text())
+    saved = json.loads((workspace / ".studykit/tools.json").read_text(encoding="utf-8"))
     assert saved["preferences"]["text-search"] == fallback
     # persists across re-probe without flag
     r = run_cli("check-tools", "--json")

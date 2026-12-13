@@ -16,7 +16,7 @@ def test_untouched_refresh(run_cli, workspace):
     # simulate older generated content: rewrite file AND its recorded hash
     target.write_text("old generated wrapper")
     state_path = workspace / ".studykit/state.json"
-    state = json.loads(state_path.read_text())
+    state = json.loads(state_path.read_text(encoding="utf-8"))
     import hashlib
     state["generated_files"][".github/agents/teach-me.agent.md"]["sha256"] = hashlib.sha256(b"old generated wrapper").hexdigest()
     state["generated_files"][".github/agents/teach-me.agent.md"]["template_version"] = "0.0.1"
@@ -24,8 +24,8 @@ def test_untouched_refresh(run_cli, workspace):
     r = run_cli("upgrade", "--non-interactive")
     assert r.returncode == 0, r.stderr
     assert "refreshed" in r.stdout
-    assert "teach-me" in target.read_text() and target.read_text() != "old generated wrapper"
-    state = json.loads(state_path.read_text())
+    assert "teach-me" in target.read_text(encoding="utf-8") and target.read_text(encoding="utf-8") != "old generated wrapper"
+    state = json.loads(state_path.read_text(encoding="utf-8"))
     rec = state["generated_files"][".github/agents/teach-me.agent.md"]
     assert rec["sha256"] == hashlib.sha256(target.read_bytes()).hexdigest()
 
@@ -36,11 +36,11 @@ def test_user_edited_skipped_then_forced(run_cli, workspace):
     target.write_text("my own math rules")
     r = run_cli("upgrade", "--non-interactive")
     assert r.returncode == 0
-    assert target.read_text() == "my own math rules"
+    assert target.read_text(encoding="utf-8") == "my own math rules"
     assert "user-edited" in r.stdout
     r = run_cli("upgrade", "--non-interactive", "--force")
     assert r.returncode == 0
-    assert target.read_text() != "my own math rules"
+    assert target.read_text(encoding="utf-8") != "my own math rules"
     assert "force-replaced" in r.stdout
 
 
@@ -62,7 +62,7 @@ def test_user_content_never_touched(run_cli, workspace):
     slides.write_bytes(b"%PDF fake")
     r = run_cli("upgrade", "--non-interactive", "--force")
     assert r.returncode == 0
-    assert notes.read_text() == "agent-written notes"
+    assert notes.read_text(encoding="utf-8") == "agent-written notes"
     assert slides.read_bytes() == b"%PDF fake"
 
 

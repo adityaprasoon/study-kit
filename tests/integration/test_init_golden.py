@@ -66,7 +66,7 @@ def test_golden_tree(run_cli, workspace, harness):
 @pytest.mark.parametrize("harness", sorted(SKILL_DIRS))
 def test_skill_frontmatter_portable(run_cli, workspace, harness):
     assert run_cli("init", "--harness", harness, "--non-interactive").returncode == 0
-    skill = (workspace / SKILL_DIRS[harness] / "SKILL.md").read_text()
+    skill = (workspace / SKILL_DIRS[harness] / "SKILL.md").read_text(encoding="utf-8")
     fm = frontmatter(skill)
     assert set(fm) <= PORTABLE_FRONTMATTER_KEYS
     assert fm["name"] == "teach-me"
@@ -76,7 +76,7 @@ def test_skill_frontmatter_portable(run_cli, workspace, harness):
 
 def test_copilot_wrapper_valid(run_cli, workspace):
     assert run_cli("init", "--harness", "copilot", "--non-interactive").returncode == 0
-    wrapper = (workspace / ".github/agents/teach-me.agent.md").read_text()
+    wrapper = (workspace / ".github/agents/teach-me.agent.md").read_text(encoding="utf-8")
     fm = frontmatter(wrapper)
     assert fm.get("description")
     assert len(wrapper) < 30000

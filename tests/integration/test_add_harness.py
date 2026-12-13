@@ -43,7 +43,7 @@ def test_pairwise_add_preserves_first(run_cli, tmp_path):
         assert harness_files(root, a) == before, f"{a} files changed when adding {b}"
         if claude_before is not None:
             assert (root / "CLAUDE.md").read_bytes() == claude_before
-        state = json.loads((root / ".studykit/state.json").read_text())
+        state = json.loads((root / ".studykit/state.json").read_text(encoding="utf-8"))
         assert set(state["harnesses"]) == {a, b}
 
 
@@ -66,5 +66,5 @@ def test_user_edited_agent_file_preserved(run_cli, workspace):
     target.write_text("my custom agent")
     r = run_cli("add", "harness", "copilot", "--non-interactive")
     assert r.returncode == 0
-    assert target.read_text() == "my custom agent"
+    assert target.read_text(encoding="utf-8") == "my custom agent"
     assert "user-edited" in r.stdout or "conflict" in r.stdout

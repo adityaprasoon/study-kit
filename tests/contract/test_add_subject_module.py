@@ -18,7 +18,7 @@ def test_add_subject_invalid_names_create_nothing(run_cli, workspace):
         r = run_cli("add", "subject", bad, "--non-interactive")
         assert r.returncode == 2, f"name {bad!r} should fail"
     assert not (workspace / "evil").exists()
-    state = json.loads((workspace / ".studykit/state.json").read_text())
+    state = json.loads((workspace / ".studykit/state.json").read_text(encoding="utf-8"))
     assert state["subjects"] == {}
 
 
@@ -27,7 +27,7 @@ def test_add_subject_file_collision(run_cli, workspace):
     (workspace / "AAS").write_text("i am a file")
     r = run_cli("add", "subject", "AAS", "--non-interactive")
     assert r.returncode == 2
-    assert (workspace / "AAS").read_text() == "i am a file"
+    assert (workspace / "AAS").read_text(encoding="utf-8") == "i am a file"
 
 
 def test_add_subject_guidance(run_cli, workspace):

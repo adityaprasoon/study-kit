@@ -6,7 +6,7 @@ EXPECTED_HARNESSES = ("claude-code", "copilot", "cowork")
 def test_init_default_copilot_non_interactive(run_cli, workspace):
     r = run_cli("init", "--non-interactive")
     assert r.returncode == 0, r.stderr
-    state = json.loads((workspace / ".studykit/state.json").read_text())
+    state = json.loads((workspace / ".studykit/state.json").read_text(encoding="utf-8"))
     assert state["harnesses"] == ["copilot"]
     assert (workspace / ".studykit/tools.json").exists()
     assert (workspace / ".github/agents/teach-me.agent.md").exists()
@@ -41,7 +41,7 @@ def test_init_non_empty_preserves_user_files(run_cli, workspace):
     (workspace / "mine.txt").write_text("keep me")
     r = run_cli("init", "--harness", "copilot", "--non-interactive")
     assert r.returncode == 0, r.stderr
-    assert (workspace / "mine.txt").read_text() == "keep me"
+    assert (workspace / "mine.txt").read_text(encoding="utf-8") == "keep me"
 
 
 def test_init_rerun_idempotent(run_cli, workspace):
@@ -63,7 +63,7 @@ def test_init_creates_no_subjects_or_notes(run_cli, workspace):
     assert run_cli("init", "--harness", "copilot", "--non-interactive").returncode == 0
     assert not list(workspace.glob("*/Module*"))
     assert not list(workspace.rglob("*.questionnaire.md"))
-    state = json.loads((workspace / ".studykit/state.json").read_text())
+    state = json.loads((workspace / ".studykit/state.json").read_text(encoding="utf-8"))
     assert state["subjects"] == {}
 
 

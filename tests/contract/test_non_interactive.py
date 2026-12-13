@@ -83,4 +83,4 @@ def test_non_empty_dir_interactive_abort(monkeypatch, tmp_path):
     r = CliRunner().invoke(cli_mod.app, ["init", "--harness", "copilot", "--root", str(root)])
     assert r.exit_code == 2
     assert not (root / ".studykit").exists()
-    assert (root / "user.txt").read_text() == "mine"
+    assert (root / "user.txt").read_text(encoding="utf-8") == "mine"

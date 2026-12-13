@@ -24,7 +24,7 @@ def test_golden_subject_module_tree(run_cli, workspace):
     for d in ("AAS/Subject Material/Reference Question Papers", "AAS/attachments"):
         files = [p.name for p in (workspace / d).iterdir()]
         assert files in ([], [".gitkeep"])
-    state = json.loads((workspace / ".studykit/state.json").read_text())
+    state = json.loads((workspace / ".studykit/state.json").read_text(encoding="utf-8"))
     aas = state["subjects"]["AAS"]
     assert aas["structure"] == "module"
     assert aas["modules"]["1"]["title"] == "Introduction"
