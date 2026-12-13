@@ -188,9 +188,9 @@ Single project: `src/studykit/`, `tests/` at repository root (plan.md structure)
 
 **Channel**: PyPI primary — package `studykit-cli` (owner choice 2026-12-13; `study-kit` collides with existing `studykit` after PyPI name normalization), command stays `study-kit`; install `uv tool install studykit-cli`. Git-install documented as interim. Publish v0.1.0 only after Phases 4–9 complete. PyPI account/trusted-publisher config is owner-in-the-loop.
 
-- [ ] T050 Single-source version: make pyproject.toml version dynamic from src/studykit/__init__.py `__version__` (hatch `[tool.hatch.version]`); verify `uv build` metadata
-- [ ] T051 [P] CI workflow .github/workflows/ci.yml: on push/PR — uv sync, ruff check, pytest (matrix: ubuntu + macos + windows, Python 3.11 and 3.14)
-- [ ] T052 [P] Release workflow .github/workflows/release.yml: on `v*` tag — run tests, `uv build`, publish via pypa/gh-action-pypi-publish (OIDC trusted publishing, `id-token: write`, environment `release`, no API tokens), attach wheel/sdist to GitHub Release
+- [X] T050 Single-source version: make pyproject.toml version dynamic from src/studykit/__init__.py `__version__` (hatch `[tool.hatch.version]`); verify `uv build` metadata
+- [X] T051 [P] CI workflow .github/workflows/ci.yml: on push/PR — uv sync, ruff check, pytest (matrix: ubuntu + macos + windows, Python 3.11 and 3.14)
+- [X] T052 [P] Release workflow .github/workflows/release.yml: on `v*` tag — run tests, `uv build`, publish via pypa/gh-action-pypi-publish (OIDC trusted publishing, `id-token: write`, environment `release`, no API tokens), attach wheel/sdist to GitHub Release
 - [ ] T053 After all phases green: create CHANGELOG.md (0.1.0 entry), bump/confirm version, tag v0.1.0 and push tag (owner-approved); owner completes PyPI pending-publisher + GitHub `release` environment setup per steps in session
 - [ ] T054 Post-publish verification: fresh machine/venv `uv tool install studykit-cli` from PyPI, run init smoke; README install section (T045) shows PyPI primary + `uv tool install git+https://github.com/adityaprasoon/study-kit` interim
 

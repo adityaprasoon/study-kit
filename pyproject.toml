@@ -1,6 +1,6 @@
 [project]
 name = "studykit-cli"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Scaffolding CLI for AI-assisted study workspaces: subjects, modules, and a portable Teach Me agent for Copilot, Claude Code, and Cowork."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -22,6 +22,9 @@ dev = [
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/studykit/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/studykit"]

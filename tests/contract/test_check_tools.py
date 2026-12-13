@@ -30,8 +30,12 @@ def test_check_tools_exit_0_with_missing_tools(run_cli, workspace):
     r = run_cli("check-tools", "--json")
     assert r.returncode == 0
     data = json.loads(r.stdout)
-    assert data["capabilities"]["ocr"]["resolved_tool"] is None  # macOS: none bundled
-    assert "suggestion" in data["capabilities"]["ocr"]
+    if data["platform"] == "windows":
+        # Windows resolves OCR via the bundled PowerShell helper; exit 0 asserted above
+        assert data["capabilities"]["ocr"]["resolved_tool"] in (None, "windows-helper-ocr")
+    else:
+        assert data["capabilities"]["ocr"]["resolved_tool"] is None  # none bundled
+        assert "suggestion" in data["capabilities"]["ocr"]
 
 
 def test_prefer_persisted_and_honored(run_cli, workspace):
