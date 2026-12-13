@@ -11,9 +11,9 @@ def harness_files(root, harness):
         "cowork": (".studykit/dist/",),
     }[harness]
     return {
-        str(p.relative_to(root)): p.read_bytes()
+        p.relative_to(root).as_posix(): p.read_bytes()
         for p in root.rglob("*")
-        if p.is_file() and any(str(p.relative_to(root)).startswith(x) for x in prefixes)
+        if p.is_file() and any(p.relative_to(root).as_posix().startswith(x) for x in prefixes)
     }
 
 
@@ -52,7 +52,7 @@ def test_readd_idempotent(run_cli, workspace):
     assert run_cli("add", "harness", "claude-code", "--non-interactive").returncode == 0
 
     def snap():
-        return {str(p.relative_to(workspace)): p.read_bytes() for p in workspace.rglob("*") if p.is_file()}
+        return {p.relative_to(workspace).as_posix(): p.read_bytes() for p in workspace.rglob("*") if p.is_file()}
 
     first = snap()
     r = run_cli("add", "harness", "claude-code", "--non-interactive")

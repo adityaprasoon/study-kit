@@ -68,8 +68,8 @@ def test_user_content_never_touched(run_cli, workspace):
 
 def test_upgrade_noop_on_current_workspace(run_cli, workspace):
     init(run_cli)
-    before = {str(p.relative_to(workspace)): p.read_bytes() for p in workspace.rglob("*") if p.is_file()}
+    before = {p.relative_to(workspace).as_posix(): p.read_bytes() for p in workspace.rglob("*") if p.is_file()}
     r = run_cli("upgrade", "--non-interactive")
     assert r.returncode == 0, r.stderr
-    after = {str(p.relative_to(workspace)): p.read_bytes() for p in workspace.rglob("*") if p.is_file()}
+    after = {p.relative_to(workspace).as_posix(): p.read_bytes() for p in workspace.rglob("*") if p.is_file()}
     assert before == after

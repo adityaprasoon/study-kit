@@ -49,7 +49,7 @@ def test_init_rerun_idempotent(run_cli, workspace):
 
     def snapshot():
         return {
-            str(p.relative_to(workspace)): p.read_bytes()
+            p.relative_to(workspace).as_posix(): p.read_bytes()
             for p in workspace.rglob("*") if p.is_file()
         }
 

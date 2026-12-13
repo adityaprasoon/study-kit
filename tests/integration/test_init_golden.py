@@ -59,7 +59,7 @@ def frontmatter(text: str) -> dict:
 def test_golden_tree(run_cli, workspace, harness):
     r = run_cli("init", "--harness", harness, "--non-interactive")
     assert r.returncode == 0, r.stderr
-    actual = sorted(str(p.relative_to(workspace)) for p in workspace.rglob("*") if p.is_file())
+    actual = sorted(p.relative_to(workspace).as_posix() for p in workspace.rglob("*") if p.is_file())
     assert actual == sorted(TREES[harness])
 
 

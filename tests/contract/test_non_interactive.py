@@ -17,7 +17,7 @@ from studykit import cli as cli_mod
 
 def tree(root: Path) -> dict:
     return {
-        str(p.relative_to(root)): p.read_bytes()
+        p.relative_to(root).as_posix(): p.read_bytes()
         for p in root.rglob("*") if p.is_file() and ".studykit" not in p.parts
     }
 

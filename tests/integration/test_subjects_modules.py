@@ -44,7 +44,7 @@ def test_rerun_x10_byte_identical(run_cli, workspace):
 
     def snapshot():
         return {
-            str(p.relative_to(workspace)): (p.read_bytes() if p.is_file() else None)
+            p.relative_to(workspace).as_posix(): (p.read_bytes() if p.is_file() else None)
             for p in workspace.rglob("*")
         }
 
