@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 — 2026-12-13
+
+- Fix idempotency: re-running `init` no longer rewrites the tooling record's
+  `probed_at` timestamp; the cached record is reused and re-probing is done
+  explicitly via `check-tools` (found by CI matrix).
+- CI test fixes: platform-appropriate tool-preference assertions.
+
 ## 0.1.0 — 2026-12-13
 
 First public release.

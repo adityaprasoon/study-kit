@@ -140,10 +140,16 @@ def init(
     for line in summary.lines():
         emit(line)
 
-    manifest = load_manifest()
-    record = run_check(ctx.root, manifest)
+    from studykit.tooling.report import load_tools
+
+    record = load_tools(ctx.root)
+    if record is None:
+        record = run_check(ctx.root, load_manifest())
+        if not ctx.dry_run:
+            save_tools(ctx.root, record)
+    else:
+        emit("Tooling record cached; run `studykit-cli check-tools` to re-probe.")
     if not ctx.dry_run:
-        save_tools(ctx.root, record)
         save_state(ctx.root, ws)
     for line in human_report(record):
         emit(line)

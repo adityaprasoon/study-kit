@@ -40,16 +40,18 @@ def test_check_tools_exit_0_with_missing_tools(run_cli, workspace):
 
 def test_prefer_persisted_and_honored(run_cli, workspace):
     init(run_cli)
-    r = run_cli("check-tools", "--prefer", "text-search=grep", "--json")
+    probe = json.loads(run_cli("check-tools", "--json").stdout)
+    fallback = probe["capabilities"]["text-search"]["candidates"][1]["tool"]  # grep / select-string
+    r = run_cli("check-tools", "--prefer", f"text-search={fallback}", "--json")
     assert r.returncode == 0, r.stderr
     data = json.loads(r.stdout)
-    assert data["preferences"]["text-search"] == "grep"
-    assert data["capabilities"]["text-search"]["resolved_tool"] == "grep"
+    assert data["preferences"]["text-search"] == fallback
+    assert data["capabilities"]["text-search"]["resolved_tool"] == fallback
     saved = json.loads((workspace / ".studykit/tools.json").read_text())
-    assert saved["preferences"]["text-search"] == "grep"
+    assert saved["preferences"]["text-search"] == fallback
     # persists across re-probe without flag
     r = run_cli("check-tools", "--json")
-    assert json.loads(r.stdout)["capabilities"]["text-search"]["resolved_tool"] == "grep"
+    assert json.loads(r.stdout)["capabilities"]["text-search"]["resolved_tool"] == fallback
 
 
 def test_prefer_unknown_capability_or_tool_rejected(run_cli, workspace):
