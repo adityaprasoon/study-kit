@@ -106,11 +106,11 @@ Single project: `src/studykit/`, `tests/` at repository root (plan.md structure)
 
 ### Tests for User Story 3 (write FIRST; framework built in T012 — close gaps)
 
-- [ ] T033 [P] [US3] Non-interactive matrix contract tests in tests/contract/test_non_interactive.py: all commands with stdin closed/pipe (subprocess, no PTY); missing required selection → exit 2 fast; errors only on stderr; identical artifacts vs interactive path (contracts/cli.md global rules, SC-004)
+- [X] T033 [P] [US3] Non-interactive matrix contract tests in tests/contract/test_non_interactive.py: all commands with stdin closed/pipe (subprocess, no PTY); missing required selection → exit 2 fast; errors only on stderr; identical artifacts vs interactive path (contracts/cli.md global rules, SC-004)
 
 ### Implementation for User Story 3
 
-- [ ] T034 [US3] Audit + close non-interactive gaps across src/studykit/cli.py commands (any prompt reachable in --non-interactive → replace with fail-fast or documented default); ensure no third-party pager/prompt fallback (depends on T033 failing evidence)
+- [X] T034 [US3] Audit + close non-interactive gaps across src/studykit/cli.py commands (any prompt reachable in --non-interactive → replace with fail-fast or documented default); ensure no third-party pager/prompt fallback (depends on T033 failing evidence)
 
 **Checkpoint**: Full agent/CI drivability.
 
