@@ -11,9 +11,8 @@ This workspace was scaffolded by studykit-cli for AI-assisted studying.
   `attachments/` (images used by notes), and `Module N - <Title>/` folders.
 - Each module folder contains `Lecture K/` subfolders (K need not start at 1)
   with the teaching slides/deck and optionally a transcript.
-- Running notes are `Module N - <Title>.md` (and optional
-  `Module N - <Title>.questionnaire.md`) at subject level. Only the Teach Me
-  agent creates or updates them.
+- Running notes are `Module N - <Title>.md` at subject level. Only the
+  Teach Me agent creates or updates them.
 
 ## Teaching
 

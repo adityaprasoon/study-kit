@@ -4,7 +4,7 @@ Global rules (all commands): exit 0 success / non-zero failure; progress → std
 errors → stderr; `--dry-run` prints the exact file plan and writes nothing;
 `--non-interactive` never prompts (missing required input → exit 2 with actionable
 error); `--root <path>` (default: cwd) on workspace commands. No command performs
-network access, installs software, or creates notes/questionnaire files.
+network access, installs software, or creates notes files (questionnaires are out of scope for v1).
 
 ## studykit-cli init
 

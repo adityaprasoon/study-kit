@@ -107,7 +107,7 @@ new adapter + assets, no core change (Principle I).
 └── <harness dirs>                   # per adapter; see contracts/harness-layouts.md
 ```
 
-Notes/questionnaire files (`Module N - <Title>.md`, `.questionnaire.md` at subject
-level) are created only by the teaching agent — absent from all CLI plans (FR-019).
+Notes files (`Module N - <Title>.md` at subject level) are created only by the
+teaching agent — absent from all CLI plans (FR-019). Questionnaires: later release.
 Empty directories are kept via `.gitkeep` when the workspace is a git repo (detail:
 implementation choice recorded in tasks).

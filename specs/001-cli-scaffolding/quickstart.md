@@ -53,7 +53,7 @@ AAS/Module 1 - Introduction/Lecture 1/  Lecture 2/  Lecture 5/
 AAS/Module 2/Lecture 3/
 ```
 
-Guidance text printed (T#/R# naming, slides+transcript). Zero notes/questionnaire files
+Guidance text printed (T#/R# naming, slides+transcript). Zero notes files
 created (SC-009). Re-run all three commands → byte-identical tree, skip reports
 (SC-003).
 

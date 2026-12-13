@@ -55,7 +55,7 @@ Single project: `src/studykit/`, `tests/` at repository root (plan.md structure)
 ### Tests for User Story 1 (write FIRST, ensure FAIL)
 
 - [X] T013 [P] [US1] Contract tests for init in tests/contract/test_init.py: exit codes, invalid harness id → exit 2 + nothing created, --root targeting, non-empty-dir add-only, --harness omitted default copilot (contracts/cli.md init)
-- [X] T014 [P] [US1] Golden-tree integration tests in tests/integration/test_init_golden.py: exact file trees per harness per contracts/harness-layouts.md; skill core byte-identical across harnesses; frontmatter validation (shared SKILL.md limited to portable subset; copilot wrapper description required, body <30k chars); no notes/questionnaire files created
+- [X] T014 [P] [US1] Golden-tree integration tests in tests/integration/test_init_golden.py: exact file trees per harness per contracts/harness-layouts.md; skill core byte-identical across harnesses; frontmatter validation (shared SKILL.md limited to portable subset; copilot wrapper description required, body <30k chars); no notes files created (questionnaires deferred)
 
 ### Implementation for User Story 1
 

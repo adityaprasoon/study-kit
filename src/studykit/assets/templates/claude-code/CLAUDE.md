@@ -10,8 +10,8 @@ This workspace was scaffolded by studykit-cli for AI-assisted studying.
   `Subject Material/Reference Question Papers/`, `attachments/`, and
   `Module N - <Title>/` folders containing `Lecture K/` subfolders with slides
   and optional transcripts (K need not start at 1).
-- Running notes: `Module N - <Title>.md` (+ optional `.questionnaire.md`) at
-  subject level — created/updated only by the Teach Me agent, never by the CLI.
+- Running notes: `Module N - <Title>.md` at subject level — created/updated
+  only by the Teach Me agent, never by the CLI.
 
 ## Teaching
 

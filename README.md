@@ -42,8 +42,8 @@ Then drop your materials in:
   (optionally, highly recommended) the lecture transcript
 
 Open the workspace in your harness and invoke the **teach-me** agent on a module or
-lecture. It creates and updates the running-notes files (`Module N - <Title>.md` and
-optional `.questionnaire.md`) — the CLI never creates notes.
+lecture. It creates and updates the running-notes files (`Module N - <Title>.md`) —
+the CLI never creates notes.
 
 **Cowork note**: Cowork loads skills from your claude.ai account. Upload
 `.studykit/dist/teach-me-skill.zip` at claude.ai/customize once after init (and re-upload
