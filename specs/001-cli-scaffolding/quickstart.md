@@ -116,3 +116,27 @@ agent** in vault-convention locations and the tooling reference paths resolve.
 | tests/contract | exit codes, flag validation, stdout/stderr split, dry-run purity (Scenarios 3–4) |
 | tests/integration | golden trees per harness, idempotency ×10, collision/upgrade matrix (Scenarios 1–3, 6) |
 | tests/unit | plan diff statuses, state schema/errors, template override resolution, probe fallback order (Scenario 5 logic) |
+## Appendix: Manual verification checklist (owner, pre-release)
+
+Automated suites cannot verify harness discovery or live agent behavior. Before
+publishing v0.1.0:
+
+- [ ] **Copilot (SC-002/007)**: open a scaffolded workspace in VS Code → teach-me
+      appears in the agent picker → run a short teaching session on sample slides →
+      notes created by the agent at subject level, skill companion paths resolve.
+- [ ] **Claude Code (SC-002/007)**: `/teach-me` discoverable in a scaffolded folder →
+      short session → notes + suggestions log behavior OK.
+- [ ] **Cowork (SC-002 + research risk 1)**: upload `.studykit/dist/teach-me-skill.zip`
+      at claude.ai/customize → session with the workspace folder selected → skill
+      available; confirm CLAUDE.md shows as "Folder instructions" (documented on the
+      legacy Cowork page — if absent, paste CLAUDE.md content into project Instructions
+      and report back so the adapter/README can be adjusted).
+- [ ] **Windows (SC-008)**: `studykit-cli init` + `check-tools` on the Windows machine →
+      tools.json matches reality (helper modes via Windows PowerShell 5.1; rg/Poppler/
+      soffice when present). Update manifests via PR if the tool list needs changes.
+- [ ] **Interactive feel**: `studykit-cli init` (no flags) in an empty scratch dir →
+      harness prompt and non-empty-dir confirm read well in a real terminal.
+
+Automated results 2026-12-13 (macOS, wheel install): Scenarios 1–6 all pass;
+8/9 tool capabilities resolved (ocr intentionally absent); idempotency byte-identical;
+user-edits preserved by upgrade; exit-code contract verified.

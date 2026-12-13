@@ -176,11 +176,11 @@ Single project: `src/studykit/`, `tests/` at repository root (plan.md structure)
 
 ## Phase 9: Polish & Cross-Cutting Concerns
 
-- [ ] T045 [P] Update README.md: real install/usage (uv tool install, command examples from contracts/cli.md), replace "Planned capabilities" with shipped behavior + Cowork upload note
-- [ ] T046 Wheel smoke test: `uv build`, install into clean venv, run init in temp dir — verify bundled assets present (research.md risk 4, quickstart setup)
-- [ ] T047 Full suite + lint: `uv run pytest` and `uv run ruff check` clean; fix regressions
-- [ ] T048 Run quickstart.md Scenarios 1–6 end-to-end on macOS; record results in session notes (not committed)
-- [ ] T049 [P] Document manual verification checklist for SC-002/SC-007 (per-harness discovery + agent smoke, Cowork CLAUDE.md legacy-page risk) in specs/001-cli-scaffolding/quickstart.md appendix; owner runs Windows validation separately
+- [X] T045 [P] Update README.md: real install/usage (uv tool install, command examples from contracts/cli.md), replace "Planned capabilities" with shipped behavior + Cowork upload note
+- [X] T046 Wheel smoke test: `uv build`, install into clean venv, run init in temp dir — verify bundled assets present (research.md risk 4, quickstart setup)
+- [X] T047 Full suite + lint: `uv run pytest` and `uv run ruff check` clean; fix regressions
+- [X] T048 Run quickstart.md Scenarios 1–6 end-to-end on macOS; record results in session notes (not committed)
+- [X] T049 [P] Document manual verification checklist for SC-002/SC-007 (per-harness discovery + agent smoke, Cowork CLAUDE.md legacy-page risk) in specs/001-cli-scaffolding/quickstart.md appendix; owner runs Windows validation separately
 
 ---
 
