@@ -1,0 +1,128 @@
+{
+  "platform": "macos",
+  "capabilities": {
+    "text-search": {
+      "candidates": [
+        {
+          "tool": "rg",
+          "probe": "which",
+          "names": [
+            "rg"
+          ],
+          "note": "preferred"
+        },
+        {
+          "tool": "grep",
+          "probe": "which",
+          "names": [
+            "grep"
+          ],
+          "note": "fallback; editor search also works"
+        }
+      ],
+      "suggestion": "Install ripgrep: brew install ripgrep (macOS) or your package manager (Linux)"
+    },
+    "pdf-text": {
+      "candidates": [
+        {
+          "tool": "pdftotext",
+          "probe": "which",
+          "names": [
+            "pdftotext"
+          ],
+          "note": "Probe PATH, then /opt/homebrew/bin and /usr/local/bin on macOS"
+        }
+      ],
+      "suggestion": "Install Poppler: brew install poppler / apt install poppler-utils"
+    },
+    "pdf-info": {
+      "candidates": [
+        {
+          "tool": "pdfinfo",
+          "probe": "which",
+          "names": [
+            "pdfinfo"
+          ],
+          "note": "Probe PATH, then /opt/homebrew/bin and /usr/local/bin on macOS"
+        }
+      ],
+      "suggestion": "Install Poppler: brew install poppler / apt install poppler-utils"
+    },
+    "pdf-render": {
+      "candidates": [
+        {
+          "tool": "pdftoppm",
+          "probe": "which",
+          "names": [
+            "pdftoppm"
+          ],
+          "note": "Probe PATH, then /opt/homebrew/bin and /usr/local/bin on macOS"
+        }
+      ],
+      "suggestion": "Install Poppler: brew install poppler / apt install poppler-utils"
+    },
+    "pptx-export": {
+      "candidates": [
+        {
+          "tool": "soffice",
+          "probe": "which",
+          "names": [
+            "soffice",
+            "libreoffice"
+          ],
+          "note": "Use --convert-to with ExportHiddenSlides=true; verify page count against deck"
+        }
+      ],
+      "suggestion": "Install LibreOffice: brew install --cask libreoffice / apt install libreoffice"
+    },
+    "docx-read": {
+      "candidates": [
+        {
+          "tool": "python3",
+          "probe": "which",
+          "names": [
+            "python3",
+            "python"
+          ],
+          "note": "stdlib zipfile/XML read of word/document.xml + media"
+        }
+      ],
+      "suggestion": "Install Python 3.11+"
+    },
+    "ocr": {
+      "candidates": [],
+      "suggestion": "No bundled OCR on this platform; inspect rendered page images instead (agent safeguard)"
+    },
+    "vtt-read": {
+      "candidates": [
+        {
+          "tool": "python3",
+          "probe": "which",
+          "names": [
+            "python3",
+            "python"
+          ],
+          "note": "plain-text cue read preserving IDs/speakers"
+        }
+      ],
+      "suggestion": "Install Python 3.11+"
+    },
+    "python": {
+      "candidates": [
+        {
+          "tool": "python3",
+          "probe": "which",
+          "names": [
+            "python3",
+            "python"
+          ]
+        }
+      ],
+      "suggestion": "Install Python 3.11+: brew install python / package manager"
+    }
+  },
+  "extra_prefixes": [
+    "/opt/homebrew/bin",
+    "/usr/local/bin"
+  ]
+}

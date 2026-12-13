@@ -22,9 +22,9 @@ Single project: `src/studykit/`, `tests/` at repository root (plan.md structure)
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-- [ ] T001 Create pyproject.toml (hatchling backend; requires-python >=3.11; deps typer+rich; dev group pytest+ruff; console script `study-kit = "studykit.cli:main"`; wheel packages src/studykit with assets; ruff lint incl. S602/S604/S605 per research.md R3) and run `uv sync`
-- [ ] T002 [P] Create package skeleton: src/studykit/__init__.py (version), src/studykit/__main__.py, src/studykit/cli.py (typer app stub), empty core/, integrations/, tooling/, assets/ subpackages per plan.md tree
-- [ ] T003 [P] Create tests scaffolding: tests/conftest.py with tmp-workspace fixture (isolated root, fake HOME/PATH helpers), tests/{contract,integration,unit}/ directories
+- [X] T001 Create pyproject.toml (hatchling backend; requires-python >=3.11; deps typer+rich; dev group pytest+ruff; console script `study-kit = "studykit.cli:main"`; wheel packages src/studykit with assets; ruff lint incl. S602/S604/S605 per research.md R3) and run `uv sync`
+- [X] T002 [P] Create package skeleton: src/studykit/__init__.py (version), src/studykit/__main__.py, src/studykit/cli.py (typer app stub), empty core/, integrations/, tooling/, assets/ subpackages per plan.md tree
+- [X] T003 [P] Create tests scaffolding: tests/conftest.py with tmp-workspace fixture (isolated root, fake HOME/PATH helpers), tests/{contract,integration,unit}/ directories
 
 ---
 
@@ -32,15 +32,15 @@ Single project: `src/studykit/`, `tests/` at repository root (plan.md structure)
 
 **⚠️ CRITICAL**: No user story work begins until this phase completes. This phase builds the single safe write path and state layer every command uses.
 
-- [ ] T004 [P] Write fail-first unit tests for state layer in tests/unit/test_state.py: load/save round-trip, corrupt/unknown `Workspace.schema_version` → actionable error, FileRecord sha256 recording per data-model.md (Workspace.schema_version, FileRecord.sha256, FileRecord.template_version)
-- [ ] T005 [P] Write fail-first unit tests for plan/applier in tests/unit/test_plan_applier.py: status classification new/skip-identical/conflict-user-file/user-edited/refresh per data-model.md FilePlan.status invariants; dry-run writes nothing; add-only never overwrites; --force conflict behavior
-- [ ] T006 [P] Write fail-first unit tests for template resolution in tests/unit/test_templates.py: bundled package-data lookup via importlib.resources; `.studykit/templates/` override wins deterministically (data-model.md Template/override rule, Principle IV)
-- [ ] T007 Implement src/studykit/core/state.py: Workspace/Subject/Module/FileRecord dataclasses + JSON persistence in .studykit/state.json; schema-version guard; sha256 helpers (fields and constraints per data-model.md Workspace, FileRecord)
-- [ ] T008 [P] Implement src/studykit/core/plan.py: FilePlan/DirPlan types + diff-vs-disk status computation exactly per data-model.md FilePlan.status (depends on T007 types)
-- [ ] T009 Implement src/studykit/core/applier.py: single write path — dry-run report or add-only apply (only `new`, plus `refresh` under upgrade rules); collision reporting; summary counts (data-model.md FilePlan invariants; depends on T008)
-- [ ] T010 [P] Implement src/studykit/core/templates.py: asset loading via importlib.resources with undotted→dotted destination mapping (research.md R3 asset-naming note) and .studykit/templates/ project overrides
-- [ ] T011 [P] Implement src/studykit/integrations/base.py: HarnessAdapter protocol (id, display_name, file_plan(root, assets, options)) + adapter registry; adapters emit plans only, never write (data-model.md Harness adapter)
-- [ ] T012 Implement CLI framework in src/studykit/cli.py: global flags --root/--dry-run/--non-interactive/--force, exit-code contract (0/1/2 per contracts/cli.md), stdout progress vs stderr errors, fail-fast missing-input in non-interactive mode (depends on T009)
+- [X] T004 [P] Write fail-first unit tests for state layer in tests/unit/test_state.py: load/save round-trip, corrupt/unknown `Workspace.schema_version` → actionable error, FileRecord sha256 recording per data-model.md (Workspace.schema_version, FileRecord.sha256, FileRecord.template_version)
+- [X] T005 [P] Write fail-first unit tests for plan/applier in tests/unit/test_plan_applier.py: status classification new/skip-identical/conflict-user-file/user-edited/refresh per data-model.md FilePlan.status invariants; dry-run writes nothing; add-only never overwrites; --force conflict behavior
+- [X] T006 [P] Write fail-first unit tests for template resolution in tests/unit/test_templates.py: bundled package-data lookup via importlib.resources; `.studykit/templates/` override wins deterministically (data-model.md Template/override rule, Principle IV)
+- [X] T007 Implement src/studykit/core/state.py: Workspace/Subject/Module/FileRecord dataclasses + JSON persistence in .studykit/state.json; schema-version guard; sha256 helpers (fields and constraints per data-model.md Workspace, FileRecord)
+- [X] T008 [P] Implement src/studykit/core/plan.py: FilePlan/DirPlan types + diff-vs-disk status computation exactly per data-model.md FilePlan.status (depends on T007 types)
+- [X] T009 Implement src/studykit/core/applier.py: single write path — dry-run report or add-only apply (only `new`, plus `refresh` under upgrade rules); collision reporting; summary counts (data-model.md FilePlan invariants; depends on T008)
+- [X] T010 [P] Implement src/studykit/core/templates.py: asset loading via importlib.resources with undotted→dotted destination mapping (research.md R3 asset-naming note) and .studykit/templates/ project overrides
+- [X] T011 [P] Implement src/studykit/integrations/base.py: HarnessAdapter protocol (id, display_name, file_plan(root, assets, options)) + adapter registry; adapters emit plans only, never write (data-model.md Harness adapter)
+- [X] T012 Implement CLI framework in src/studykit/cli.py: global flags --root/--dry-run/--non-interactive/--force, exit-code contract (0/1/2 per contracts/cli.md), stdout progress vs stderr errors, fail-fast missing-input in non-interactive mode (depends on T009)
 
 **Checkpoint**: Foundation ready — safe write path, state, templates, adapter registry, CLI contract in place.
 
@@ -54,24 +54,24 @@ Single project: `src/studykit/`, `tests/` at repository root (plan.md structure)
 
 ### Tests for User Story 1 (write FIRST, ensure FAIL)
 
-- [ ] T013 [P] [US1] Contract tests for init in tests/contract/test_init.py: exit codes, invalid harness id → exit 2 + nothing created, --root targeting, non-empty-dir add-only, --harness omitted default copilot (contracts/cli.md init)
-- [ ] T014 [P] [US1] Golden-tree integration tests in tests/integration/test_init_golden.py: exact file trees per harness per contracts/harness-layouts.md; skill core byte-identical across harnesses; frontmatter validation (shared SKILL.md limited to portable subset; copilot wrapper description required, body <30k chars); no notes/questionnaire files created
+- [X] T013 [P] [US1] Contract tests for init in tests/contract/test_init.py: exit codes, invalid harness id → exit 2 + nothing created, --root targeting, non-empty-dir add-only, --harness omitted default copilot (contracts/cli.md init)
+- [X] T014 [P] [US1] Golden-tree integration tests in tests/integration/test_init_golden.py: exact file trees per harness per contracts/harness-layouts.md; skill core byte-identical across harnesses; frontmatter validation (shared SKILL.md limited to portable subset; copilot wrapper description required, body <30k chars); no notes/questionnaire files created
 
 ### Implementation for User Story 1
 
-- [ ] T015 [P] [US1] Port skill core assets: src/studykit/assets/templates/skill/teach-me/SKILL.md from owner's teach-me.agent.md (full teaching behavior; frontmatter only name/description/license/compatibility/metadata/allowed-tools per research.md R1; relative links resolve within skill folder per contracts/harness-layouts.md), copy references/platform-tooling.md and scripts/course-prep-windows.ps1 from reference vault (paths in plan.md assets tree), seed empty suggestions/teach-me-agent.md
-- [ ] T016 [P] [US1] Create Copilot assets: src/studykit/assets/templates/copilot/ — thin agents/teach-me.agent.md wrapper (description, tools, user-invocable:true; points to .github/skills/teach-me/SKILL.md), copilot-instructions.md, study-relevant instructions/{obsidian,mathjax,my-notes}.instructions.md adapted from reference vault (exclude recipe rules, FR-016)
-- [ ] T017 [P] [US1] Create Claude Code asset: src/studykit/assets/templates/claude-code/CLAUDE.md pointer template (short; workspace layout + /teach-me usage + study conventions)
-- [ ] T018 [P] [US1] Create Cowork assets: src/studykit/assets/templates/cowork/CLAUDE.md folder-instructions template + dist upload README (claude.ai/customize zip upload steps, research.md R2)
-- [ ] T019 [US1] Implement src/studykit/integrations/copilot.py: file_plan mapping skill core → .github/skills/teach-me/, wrapper → .github/agents/, instruction files (contracts/harness-layouts.md copilot; depends on T011, T015, T016)
-- [ ] T020 [P] [US1] Implement src/studykit/integrations/claude_code.py: skill core → .claude/skills/teach-me/, CLAUDE.md (contracts/harness-layouts.md claude-code; no .claude/agents/ subagent; depends on T011, T015, T017)
-- [ ] T021 [P] [US1] Implement src/studykit/integrations/cowork.py: CLAUDE.md + deterministic zip builder → .studykit/dist/teach-me-skill.zip (folder name == skill name; shared CLAUDE.md ownership rule per contracts/harness-layouts.md; depends on T011, T015, T018)
-- [ ] T022 [P] [US1] Create tool manifests src/studykit/assets/manifests/tools.{macos,linux,windows}.json: capabilities text-search/pdf-text/pdf-info/pdf-render/pptx-export/docx-read/ocr/vtt-read/python with ordered candidates, probe methods, known access locations, install suggestions exactly per research.md R4 table (data-model.md Tool manifest, CapabilityRecord.candidates)
-- [ ] T023 [P] [US1] Implement src/studykit/tooling/manifest.py: load/validate bundled manifest for current platform (data-model.md Tool manifest)
-- [ ] T024 [US1] Implement src/studykit/tooling/probe.py: read-only probes — shutil.which, macOS /opt/homebrew/bin + /usr/local/bin prefixes, Windows powershell.exe 5.1 Get-Command + read-only Office registry probe; never install/mutate (research.md R4; depends on T023)
-- [ ] T025 [US1] Implement src/studykit/tooling/report.py: human + JSON report, tools.json writer with probed_at/platform/capabilities (data-model.md Tooling record, CapabilityRecord.resolved_tool; depends on T024)
-- [ ] T026 [US1] Implement init command in src/studykit/cli.py + src/studykit/core/workspace.py (root resolution, workspace detection, skeleton): harness selection (flag/interactive/default), .studykit state init (Workspace.harnesses enum copilot|claude-code|cowork, Workspace.template_version per data-model.md), adapter plan → applier, initial probe + report, summary + next steps (contracts/cli.md init; depends on T019–T021, T025)
-- [ ] T027 [US1] Run US1 tests to green; verify Scenario 1 manually for copilot harness; fix gaps (depends on T013–T026)
+- [X] T015 [P] [US1] Port skill core assets: src/studykit/assets/templates/skill/teach-me/SKILL.md from owner's teach-me.agent.md (full teaching behavior; frontmatter only name/description/license/compatibility/metadata/allowed-tools per research.md R1; relative links resolve within skill folder per contracts/harness-layouts.md), copy references/platform-tooling.md and scripts/course-prep-windows.ps1 from reference vault (paths in plan.md assets tree), seed empty suggestions/teach-me-agent.md
+- [X] T016 [P] [US1] Create Copilot assets: src/studykit/assets/templates/copilot/ — thin agents/teach-me.agent.md wrapper (description, tools, user-invocable:true; points to .github/skills/teach-me/SKILL.md), copilot-instructions.md, study-relevant instructions/{obsidian,mathjax,my-notes}.instructions.md adapted from reference vault (exclude recipe rules, FR-016)
+- [X] T017 [P] [US1] Create Claude Code asset: src/studykit/assets/templates/claude-code/CLAUDE.md pointer template (short; workspace layout + /teach-me usage + study conventions)
+- [X] T018 [P] [US1] Create Cowork assets: src/studykit/assets/templates/cowork/CLAUDE.md folder-instructions template + dist upload README (claude.ai/customize zip upload steps, research.md R2)
+- [X] T019 [US1] Implement src/studykit/integrations/copilot.py: file_plan mapping skill core → .github/skills/teach-me/, wrapper → .github/agents/, instruction files (contracts/harness-layouts.md copilot; depends on T011, T015, T016)
+- [X] T020 [P] [US1] Implement src/studykit/integrations/claude_code.py: skill core → .claude/skills/teach-me/, CLAUDE.md (contracts/harness-layouts.md claude-code; no .claude/agents/ subagent; depends on T011, T015, T017)
+- [X] T021 [P] [US1] Implement src/studykit/integrations/cowork.py: CLAUDE.md + deterministic zip builder → .studykit/dist/teach-me-skill.zip (folder name == skill name; shared CLAUDE.md ownership rule per contracts/harness-layouts.md; depends on T011, T015, T018)
+- [X] T022 [P] [US1] Create tool manifests src/studykit/assets/manifests/tools.{macos,linux,windows}.json: capabilities text-search/pdf-text/pdf-info/pdf-render/pptx-export/docx-read/ocr/vtt-read/python with ordered candidates, probe methods, known access locations, install suggestions exactly per research.md R4 table (data-model.md Tool manifest, CapabilityRecord.candidates)
+- [X] T023 [P] [US1] Implement src/studykit/tooling/manifest.py: load/validate bundled manifest for current platform (data-model.md Tool manifest)
+- [X] T024 [US1] Implement src/studykit/tooling/probe.py: read-only probes — shutil.which, macOS /opt/homebrew/bin + /usr/local/bin prefixes, Windows powershell.exe 5.1 Get-Command + read-only Office registry probe; never install/mutate (research.md R4; depends on T023)
+- [X] T025 [US1] Implement src/studykit/tooling/report.py: human + JSON report, tools.json writer with probed_at/platform/capabilities (data-model.md Tooling record, CapabilityRecord.resolved_tool; depends on T024)
+- [X] T026 [US1] Implement init command in src/studykit/cli.py + src/studykit/core/workspace.py (root resolution, workspace detection, skeleton): harness selection (flag/interactive/default), .studykit state init (Workspace.harnesses enum copilot|claude-code|cowork, Workspace.template_version per data-model.md), adapter plan → applier, initial probe + report, summary + next steps (contracts/cli.md init; depends on T019–T021, T025)
+- [X] T027 [US1] Run US1 tests to green; verify Scenario 1 manually for copilot harness; fix gaps (depends on T013–T026)
 
 **Checkpoint**: MVP — init works for all three harnesses with tooling report.
 

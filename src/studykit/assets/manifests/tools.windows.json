@@ -1,0 +1,145 @@
+{
+  "platform": "windows",
+  "capabilities": {
+    "text-search": {
+      "candidates": [
+        {
+          "tool": "rg",
+          "probe": "which",
+          "names": [
+            "rg"
+          ]
+        },
+        {
+          "tool": "select-string",
+          "probe": "powershell-command",
+          "names": [
+            "Select-String"
+          ],
+          "note": "PowerShell Select-String / editor search fallback"
+        }
+      ],
+      "suggestion": "Install ripgrep (e.g. winget install BurntSushi.ripgrep.MSVC)"
+    },
+    "pdf-text": {
+      "candidates": [
+        {
+          "tool": "pdftotext",
+          "probe": "which",
+          "names": [
+            "pdftotext"
+          ]
+        },
+        {
+          "tool": "windows-helper-pdf",
+          "probe": "powershell-helper",
+          "mode": "Pdf",
+          "note": "Windows PowerShell 5.1 helper bundled in the teach-me skill (scripts/course-prep-windows.ps1)"
+        }
+      ],
+      "suggestion": "Install Poppler for Windows, or rely on the bundled helper (WinRT render + OCR)"
+    },
+    "pdf-info": {
+      "candidates": [
+        {
+          "tool": "pdfinfo",
+          "probe": "which",
+          "names": [
+            "pdfinfo"
+          ]
+        },
+        {
+          "tool": "windows-helper-pdf",
+          "probe": "powershell-helper",
+          "mode": "Pdf",
+          "note": "Windows PowerShell 5.1 helper bundled in the teach-me skill (scripts/course-prep-windows.ps1)"
+        }
+      ],
+      "suggestion": "Install Poppler for Windows"
+    },
+    "pdf-render": {
+      "candidates": [
+        {
+          "tool": "pdftoppm",
+          "probe": "which",
+          "names": [
+            "pdftoppm"
+          ]
+        },
+        {
+          "tool": "windows-helper-pdf",
+          "probe": "powershell-helper",
+          "mode": "Pdf",
+          "note": "Windows PowerShell 5.1 helper bundled in the teach-me skill (scripts/course-prep-windows.ps1)"
+        }
+      ],
+      "suggestion": "Install Poppler for Windows"
+    },
+    "pptx-export": {
+      "candidates": [
+        {
+          "tool": "soffice",
+          "probe": "which",
+          "names": [
+            "soffice",
+            "libreoffice"
+          ]
+        },
+        {
+          "tool": "windows-helper-pptx",
+          "probe": "powershell-helper",
+          "mode": "Pptx",
+          "note": "Windows PowerShell 5.1 helper bundled in the teach-me skill (scripts/course-prep-windows.ps1)"
+        }
+      ],
+      "suggestion": "Install LibreOffice, or use installed desktop PowerPoint via the helper (COM)"
+    },
+    "docx-read": {
+      "candidates": [
+        {
+          "tool": "windows-helper-docx",
+          "probe": "powershell-helper",
+          "mode": "Docx",
+          "note": "Windows PowerShell 5.1 helper bundled in the teach-me skill (scripts/course-prep-windows.ps1)"
+        }
+      ],
+      "suggestion": "Bundled helper reads DOCX zip/XML incl. embedded images"
+    },
+    "ocr": {
+      "candidates": [
+        {
+          "tool": "windows-helper-ocr",
+          "probe": "powershell-helper",
+          "mode": "OcrFiles",
+          "note": "Windows PowerShell 5.1 helper bundled in the teach-me skill (scripts/course-prep-windows.ps1)"
+        }
+      ],
+      "suggestion": "Helper uses Windows.Media.Ocr with already-installed languages; do not install language packs"
+    },
+    "vtt-read": {
+      "candidates": [
+        {
+          "tool": "windows-helper-vtt",
+          "probe": "powershell-helper",
+          "mode": "Vtt",
+          "note": "Windows PowerShell 5.1 helper bundled in the teach-me skill (scripts/course-prep-windows.ps1)"
+        }
+      ],
+      "suggestion": "Bundled helper preserves cue IDs/timestamps/speakers"
+    },
+    "python": {
+      "candidates": [
+        {
+          "tool": "python",
+          "probe": "which",
+          "names": [
+            "python",
+            "python3",
+            "py"
+          ]
+        }
+      ],
+      "suggestion": "Install Python 3.11+ (python.org or winget)"
+    }
+  }
+}
