@@ -124,13 +124,13 @@ Single project: `src/studykit/`, `tests/` at repository root (plan.md structure)
 
 ### Tests for User Story 4 (write FIRST, ensure FAIL)
 
-- [ ] T035 [P] [US4] Probe unit tests in tests/unit/test_probe.py: fake PATH/prefix fixtures per platform; fallback order; preference override wins (data-model.md Tooling record.preferences, CapabilityRecord.resolved_tool); missing → suggestion, never install
-- [ ] T036 [P] [US4] Contract tests in tests/contract/test_check_tools.py: --json shape, --prefer CAPABILITY=TOOL persistence, exit 0 with missing tools, non-zero only on probe/state failure (contracts/cli.md check-tools)
+- [X] T035 [P] [US4] Probe unit tests in tests/unit/test_probe.py: fake PATH/prefix fixtures per platform; fallback order; preference override wins (data-model.md Tooling record.preferences, CapabilityRecord.resolved_tool); missing → suggestion, never install
+- [X] T036 [P] [US4] Contract tests in tests/contract/test_check_tools.py: --json shape, --prefer CAPABILITY=TOOL persistence, exit 0 with missing tools, non-zero only on probe/state failure (contracts/cli.md check-tools)
 
 ### Implementation for User Story 4
 
-- [ ] T037 [US4] Implement `check-tools` command in src/studykit/cli.py wiring tooling/probe+report: re-probe on demand, probed_at staleness, preference persistence into .studykit/tools.json (depends on T025, T035–T036)
-- [ ] T038 [US4] Run US4 tests to green; validate Scenario 5 on this macOS machine incl. Homebrew-prefix probing (depends on T037)
+- [X] T037 [US4] Implement `check-tools` command in src/studykit/cli.py wiring tooling/probe+report: re-probe on demand, probed_at staleness, preference persistence into .studykit/tools.json (depends on T025, T035–T036)
+- [X] T038 [US4] Run US4 tests to green; validate Scenario 5 on this macOS machine incl. Homebrew-prefix probing (depends on T037)
 
 **Checkpoint**: Tooling record trustworthy for the teaching agent.
 

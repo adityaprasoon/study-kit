@@ -255,6 +255,48 @@ def add_chapter(
     _add_module_impl(number, title, lectures, subject, root, dry_run, non_interactive, force)
 
 
+@app.command("check-tools")
+def check_tools(
+    root: Path = ROOT_OPT,
+    json_output: bool = typer.Option(False, "--json", help="Machine-readable report on stdout."),
+    prefer: list[str] = typer.Option(None, "--prefer", help="Persist tool preference: CAPABILITY=TOOL (repeatable)."),
+    dry_run: bool = DRY_OPT,
+) -> None:
+    """Re-probe platform tooling for the teaching agent; record .studykit/tools.json."""
+    import json as json_mod
+
+    from studykit.core.workspace import require_workspace
+    from studykit.tooling.manifest import load_manifest
+    from studykit.tooling.report import human_report, run_check, save_tools
+
+    ctx = make_ctx(root, dry_run, non_interactive=True, force=False)
+    require_workspace(ctx.root)
+    manifest = load_manifest()
+
+    preferences = {}
+    for entry in prefer or []:
+        if "=" not in entry:
+            fail(f"--prefer expects CAPABILITY=TOOL, got {entry!r}")
+        cap, tool = entry.split("=", 1)
+        cap_def = manifest["capabilities"].get(cap)
+        if cap_def is None:
+            fail(f"Unknown capability {cap!r}. Known: {', '.join(manifest['capabilities'])}")
+        if tool not in [c["tool"] for c in cap_def["candidates"]]:
+            known = ", ".join(c["tool"] for c in cap_def["candidates"]) or "(none bundled)"
+            fail(f"Unknown tool {tool!r} for {cap}. Candidates: {known}")
+        preferences[cap] = tool
+
+    record = run_check(ctx.root, manifest, preferences)
+    if not ctx.dry_run:
+        save_tools(ctx.root, record)
+    if json_output:
+        emit(json_mod.dumps(record, indent=2))
+    else:
+        for line in human_report(record):
+            emit(line)
+    # exit 0 even with missing tools; report is the deliverable
+
+
 def main() -> None:
     app()
 
