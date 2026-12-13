@@ -255,6 +255,33 @@ def add_chapter(
     _add_module_impl(number, title, lectures, subject, root, dry_run, non_interactive, force)
 
 
+@add_app.command("harness")
+def add_harness(
+    harness_id: str = typer.Argument(..., help="Harness to add: copilot, claude-code, cowork."),
+    root: Path = ROOT_OPT,
+    dry_run: bool = DRY_OPT,
+    non_interactive: bool = NI_OPT,
+    force: bool = FORCE_OPT,
+) -> None:
+    """Add another harness's agent files without touching existing ones."""
+    from studykit.core.workspace import require_workspace
+    from studykit.integrations import base
+
+    ctx = make_ctx(root, dry_run, non_interactive, force)
+    ws = require_workspace(ctx.root)
+    base.load_builtin_adapters()
+    adapter = base.get(harness_id)
+    if adapter is None:
+        fail(f"Unknown harness {harness_id!r}. Supported: {', '.join(HARNESS_IDS)}")
+    if harness_id not in ws.harnesses:
+        ws.harnesses.append(harness_id)
+    items = adapter.file_plan(ctx.root)
+    _run_add(ctx, ws, items)
+    emit(f"Harness {adapter.display_name} ready.")
+    if harness_id == "cowork":
+        emit("Upload .studykit/dist/teach-me-skill.zip at claude.ai/customize for Cowork.")
+
+
 @app.command("check-tools")
 def check_tools(
     root: Path = ROOT_OPT,

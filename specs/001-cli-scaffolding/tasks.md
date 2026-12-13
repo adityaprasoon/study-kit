@@ -144,11 +144,11 @@ Single project: `src/studykit/`, `tests/` at repository root (plan.md structure)
 
 ### Tests for User Story 5 (write FIRST, ensure FAIL)
 
-- [ ] T039 [P] [US5] Integration tests in tests/integration/test_add_harness.py: all pairwise harness combinations; A files byte-identical; state lists both (Workspace.harnesses per data-model.md); shared CLAUDE.md ownership rule; idempotent re-add; uninitialized → exit 2 (contracts/cli.md add harness, contracts/harness-layouts.md invariants)
+- [X] T039 [P] [US5] Integration tests in tests/integration/test_add_harness.py: all pairwise harness combinations; A files byte-identical; state lists both (Workspace.harnesses per data-model.md); shared CLAUDE.md ownership rule; idempotent re-add; uninitialized → exit 2 (contracts/cli.md add harness, contracts/harness-layouts.md invariants)
 
 ### Implementation for User Story 5
 
-- [ ] T040 [US5] Implement `add harness` command in src/studykit/cli.py: registry lookup, adapter plan → add-only applier, state update; handle shared-CLAUDE.md dedup (depends on T019–T021, T039)
+- [X] T040 [US5] Implement `add harness` command in src/studykit/cli.py: registry lookup, adapter plan → add-only applier, state update; handle shared-CLAUDE.md dedup (depends on T019–T021, T039)
 
 **Checkpoint**: Multi-harness workspaces safe.
 
