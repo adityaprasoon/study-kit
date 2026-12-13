@@ -162,13 +162,13 @@ Single project: `src/studykit/`, `tests/` at repository root (plan.md structure)
 
 ### Tests for User Story 6 (write FIRST, ensure FAIL)
 
-- [ ] T041 [P] [US6] Dry-run purity contract tests in tests/contract/test_dry_run.py: every writing command with --dry-run leaves workspace byte-identical (snapshot before/after) and plan output equals subsequent real-run changes (SC-005)
-- [ ] T042 [P] [US6] Upgrade integration tests in tests/integration/test_upgrade.py: untouched → refresh; hand-edited → skip+report, --force replaces with warning; deleted → regenerate; user content files never touched; template_version/generated_files updated (data-model.md Upgrade rule, FileRecord.sha256; contracts/cli.md upgrade)
+- [X] T041 [P] [US6] Dry-run purity contract tests in tests/contract/test_dry_run.py: every writing command with --dry-run leaves workspace byte-identical (snapshot before/after) and plan output equals subsequent real-run changes (SC-005)
+- [X] T042 [P] [US6] Upgrade integration tests in tests/integration/test_upgrade.py: untouched → refresh; hand-edited → skip+report, --force replaces with warning; deleted → regenerate; user content files never touched; template_version/generated_files updated (data-model.md Upgrade rule, FileRecord.sha256; contracts/cli.md upgrade)
 
 ### Implementation for User Story 6
 
-- [ ] T043 [US6] Implement `upgrade` command in src/studykit/cli.py + refresh path in src/studykit/core/applier.py: hash comparison per data-model.md Upgrade rule; summary refreshed/skipped-user-edited/regenerated/unchanged (depends on T009, T042)
-- [ ] T044 [US6] Audit dry-run paths across all commands for write purity; fix leaks (depends on T041 failing evidence)
+- [X] T043 [US6] Implement `upgrade` command in src/studykit/cli.py + refresh path in src/studykit/core/applier.py: hash comparison per data-model.md Upgrade rule; summary refreshed/skipped-user-edited/regenerated/unchanged (depends on T009, T042)
+- [X] T044 [US6] Audit dry-run paths across all commands for write purity; fix leaks (depends on T041 failing evidence)
 
 **Checkpoint**: All six stories independently functional.
 

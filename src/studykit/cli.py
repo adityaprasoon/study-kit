@@ -82,6 +82,7 @@ ROOT_OPT = typer.Option(None, "--root", help="Workspace root (default: current d
 DRY_OPT = typer.Option(False, "--dry-run", help="Print the exact file plan; write nothing.")
 NI_OPT = typer.Option(False, "--non-interactive", help="Never prompt; fail fast on missing input.")
 FORCE_OPT = typer.Option(False, "--force", help="Consent to replace colliding/user-edited files.")
+PREFER_OPT = typer.Option(None, "--prefer", help="Persist tool preference: CAPABILITY=TOOL (repeatable).")
 
 
 @app.command()
@@ -282,11 +283,55 @@ def add_harness(
         emit("Upload .studykit/dist/teach-me-skill.zip at claude.ai/customize for Cowork.")
 
 
+@app.command()
+def upgrade(
+    root: Path = ROOT_OPT,
+    dry_run: bool = DRY_OPT,
+    non_interactive: bool = NI_OPT,
+    force: bool = FORCE_OPT,
+) -> None:
+    """Refresh generated files to the bundled template version.
+
+    Untouched generated files are refreshed; user-edited files are preserved
+    and reported (use --force to replace); deleted generated files are
+    regenerated. User content files are never touched.
+    """
+    from studykit.core.applier import apply_plan
+    from studykit.core.plan import classify
+    from studykit.core.workspace import require_workspace
+    from studykit.integrations import base
+
+    ctx = make_ctx(root, dry_run, non_interactive, force)
+    ws = require_workspace(ctx.root)
+    base.load_builtin_adapters()
+
+    items = []
+    for harness_id in ws.harnesses:
+        adapter = base.get(harness_id)
+        if adapter is None:
+            fail(f"Workspace references unknown harness {harness_id!r}.", code=1)
+        items.extend(adapter.file_plan(ctx.root))
+
+    ws.template_version = __version__
+    classified = classify(ctx.root, items, ws, upgrade=True)
+    summary = apply_plan(ctx.root, classified, ws, dry_run=ctx.dry_run, upgrade=True, force=ctx.force)
+    lines = summary.lines()
+    if lines:
+        for line in lines:
+            emit(line)
+    else:
+        emit("Everything up to date; nothing changed.")
+    if summary.user_edited:
+        emit("User-edited files were preserved. Review them, or re-run with --force to replace.")
+    if not ctx.dry_run:
+        save_state(ctx.root, ws)
+
+
 @app.command("check-tools")
 def check_tools(
     root: Path = ROOT_OPT,
     json_output: bool = typer.Option(False, "--json", help="Machine-readable report on stdout."),
-    prefer: list[str] = typer.Option(None, "--prefer", help="Persist tool preference: CAPABILITY=TOOL (repeatable)."),
+    prefer: list[str] = PREFER_OPT,
     dry_run: bool = DRY_OPT,
 ) -> None:
     """Re-probe platform tooling for the teaching agent; record .studykit/tools.json."""

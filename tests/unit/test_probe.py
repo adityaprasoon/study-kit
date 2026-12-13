@@ -1,4 +1,3 @@
-from pathlib import Path
 
 from studykit.tooling import probe
 from studykit.tooling.report import human_report, run_check
