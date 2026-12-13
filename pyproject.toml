@@ -1,5 +1,5 @@
 [project]
-name = "study-kit"
+name = "studykit-cli"
 version = "0.1.0"
 description = "Scaffolding CLI for AI-assisted study workspaces: subjects, modules, and a portable Teach Me agent for Copilot, Claude Code, and Cowork."
 readme = "README.md"

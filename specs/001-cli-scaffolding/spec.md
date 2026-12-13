@@ -28,7 +28,7 @@
 - FR-015 resolved: the existing Teach Me agent is already configurable in many aspects; port it as-is keeping that configurability. Additional configurability is deferred to later versions.
 - FR-020 resolved: subjects may have different structures in future (module-wise or lecture-wise, one per subject); v1 implements module-wise only. No mixing within a subject.
 - Tooling baseline accepted as derived from the reference docs; owner may verify/update the list later.
-- Distribution (owner, 2026-12-13): PyPI primary (`uv tool install study-kit`), git-install documented as interim; publish v0.1.0 after all v1 phases complete; release via GitHub Actions trusted publishing (Phase 10 tasks).
+- Distribution (owner, 2026-12-13): PyPI primary — package `studykit-cli` (`study-kit` name collides with existing `studykit` under PyPI normalization; command remains `study-kit`), install `uv tool install studykit-cli`; git-install documented as interim; publish v0.1.0 after all v1 phases complete; release via GitHub Actions trusted publishing (Phase 10 tasks).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -240,4 +240,4 @@ unchanged.
 - All open clarification items resolved as of 2026-12-13 round 4: Obsidian format kept for v1, `chapter` alias, teach-me ported as-is with existing configurability, module-wise only in v1.
 - Cowork and Claude Code share agent content but may differ in discovery location/format; per-harness adapters handle the differences.
 - Harness file-format conventions follow each harness's public documentation at implementation time; where a harness defines no schema, documented conventions are used.
-- Implementation language decided at plan time (Python/uv); distribution channel decided 2026-12-13: PyPI + git-install (see Clarifications, Phase 10 tasks). Single-command installation satisfied by `uv tool install study-kit`. Python availability is expected for agent tooling.
+- Implementation language decided at plan time (Python/uv); distribution channel decided 2026-12-13: PyPI + git-install (see Clarifications, Phase 10 tasks). Single-command installation satisfied by `uv tool install studykit-cli`. Python availability is expected for agent tooling.
