@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain — 3 open (FR-004 naming/command surface, FR-015 configurable teach-me aspects, FR-020 mixing module/lecture structures). Resolved 2026-12-13: harnesses, upgrade (add-only + upgrade cmd), root via --root, no term level, mandatory subject subfolders, module-wise v1 with lecture provision, agent-only notes, tooling manifest/state.
+- [ ] No [NEEDS CLARIFICATION] markers remain — 2 open (FR-015 configurable teach-me aspects + notes naming, FR-020 mixing module/lecture structures). Resolved 2026-12-13: harnesses, upgrade, --root, mandatory subject subfolders, module-wise v1, agent-only notes, tooling manifest/state, and full naming/command surface (study-kit init/add subject/add module/add harness/upgrade/check-tools).
 - [x] Requirements are testable and unambiguous (except the 3 marked items)
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -31,5 +31,7 @@
 
 ## Notes
 
-- 3 clarification markers remain (workflow max); owner will provide exact details later. Resolve via `/speckit-clarify` before `/speckit-plan`.
+- 2 clarification markers remain; owner will provide exact details later. Resolve via `/speckit-clarify` before `/speckit-plan`.
 - 2026-12-13: inspected reference vault (learn/S2 layout, teach-me agent, platform-tooling.md, Windows helper, tooling-suggestions log, instructions) and folded two rounds of owner answers into FR-001..022, 6 user stories, SC-001..009.
+
+- 2026-12-13 round 3: naming/commands resolved; portability decision — output must be editor-neutral (no Obsidian-specific syntax), FR-016/017 updated.
